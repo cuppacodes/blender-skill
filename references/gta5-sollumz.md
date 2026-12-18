@@ -20,6 +20,9 @@ default; check a vanilla asset instead of guessing.
   chassis keeps `chassis` as group 0 holding every weight, so rename that group to the part's bone (adding the bone's
   group leaves it empty and the part stays on chassis, where turnOffBones can't hide it). Giving an object a fresh
   mesh (`o.data = new`, or a new LOD mesh) drops the groups: add the bone's group again for every LOD mesh.
+- Writing CodeWalker XML yourself: the LOD lists are `DrawableModelsHigh`, `DrawableModelsMedium`, `DrawableModelsLow` and
+  `DrawableModelsVeryLow`. A wrong name (`DrawableModelsMed`) is dropped without an error. Convert back with `bin2xml` and
+  count the LODs. The bounding box and sphere must cover every LOD.
 - A mesh used only by name (e.g. mod LODs kept in a custom prop) has no users and is purged on save: `use_fake_user`.
 
 ## Textures

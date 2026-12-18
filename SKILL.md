@@ -19,6 +19,8 @@ needs Blender Lab's MCP add-on.
    - `--python-exit-code 1`, or a script error still exits 0.
    - `--factory-startup` ignores saved prefs for reproducible runs, but it also disables add-ons: drop it when the
      script needs Sollumz, Seams to Sewing Pattern, Export Paper Model, MPFB2, or Rigify-enabled prefs.
+     Also drop it while another Blender is open: the start-up tries to delete the shared add-on packages in
+     `extensions/.local`, as `read_factory_settings()` below does (seen 2026-12-18).
    - Never call `bpy.ops.wm.read_factory_settings()` in a script: with add-ons off, Blender then deletes the shared
      Python packages of Bonsai, CAD Sketcher and Modular Tree (`extensions/.local`), even while another Blender uses
      them (happened 2026-12-18). Empty the scene with `bpy.data.batch_remove(list(bpy.data.objects))`. Repair: Blender's
