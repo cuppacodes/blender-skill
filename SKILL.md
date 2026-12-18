@@ -1,6 +1,6 @@
 ---
 name: blender
-description: Blender 5.x work driven by Claude - modelling, procedural geometry (bpy, bmesh, modifiers), materials, rendering and preview renders (Cycles, EEVEE, cameras, lights, turntables, batch renders), hard surface modelling (booleans, bevels, panel lines, greebles, weighted normals), vehicle modelling, photoreal PBR materials and scan cleanup, UV unwrapping and packing, texture baking (normal, AO, curvature, vertex colours, ORM packing, atlases, decals), glTF / FBX / OBJ / USD export, the 4.x-5.2 API changes old scripts trip on, and the Sollumz / GTA V asset facts every GTA model needs. Uses the Blender MCP in the live Blender first, headless bpy scripts as the fallback. Use for any Blender task; GTA props also load fivem-prop-workflow, vehicles fivem-vehicle-workflow, MLOs fivem-mlo-workflow, peds and clothing fivem-ped-workflow.
+description: Blender 5.x work driven by Claude - modelling, procedural geometry (bpy, bmesh, modifiers), materials, rendering and preview renders (Cycles, EEVEE, cameras, lights, turntables, batch renders), hard surface modelling (booleans, bevels, panel lines, greebles, weighted normals), vehicle modelling, hair and fur grooming, photoreal PBR materials and scan cleanup, UV unwrapping and packing, texture baking (normal, AO, curvature, vertex colours, ORM packing, atlases, decals), glTF / FBX / OBJ / USD export, the 4.x-5.2 API changes old scripts trip on, and the Sollumz / GTA V asset facts every GTA model needs. Uses the Blender MCP in the live Blender first, headless bpy scripts as the fallback. Use for any Blender task; GTA props also load fivem-prop-workflow, vehicles fivem-vehicle-workflow, MLOs fivem-mlo-workflow, peds and clothing fivem-ped-workflow.
 ---
 
 # Blender
@@ -19,6 +19,11 @@ needs Blender Lab's MCP add-on.
    - `--python-exit-code 1`, or a script error still exits 0.
    - `--factory-startup` ignores saved prefs for reproducible runs, but it also disables add-ons: drop it when the
      script needs Sollumz, Seams to Sewing Pattern, Export Paper Model, MPFB2, or Rigify-enabled prefs.
+   - Never call `bpy.ops.wm.read_factory_settings()` in a script: with add-ons off, Blender then deletes the shared
+     Python packages of Bonsai, CAD Sketcher and Modular Tree (`extensions/.local`), even while another Blender uses
+     them (happened 2026-12-18). Empty the scene with `bpy.data.batch_remove(list(bpy.data.objects))`. Repair: Blender's
+     own `_bpy_internal.extensions.wheel_manager.apply_action` with the add-ons' `wheels/`, and drop restored names
+     from `.local/.~stale~`.
    - Read your own args with `sys.argv[sys.argv.index("--") + 1:]`.
    - Save with `bpy.ops.wm.save_mainfile()` (or `save_as_mainfile(filepath=...)` to keep the original).
    - Clear any project `PYTHONPATH` before launching Blender.
@@ -108,6 +113,7 @@ bpy.ops.export_scene.fbx(filepath="//out/asset.fbx", use_selection=True, use_mes
 | Photoreal materials, PBR values, scan cleanup, baking, ORM, atlases, decals | [references/pbr-texturing.md](references/pbr-texturing.md) |
 | Anything exported to GTA V with Sollumz (vehicles, props, MLOs, peds) | [references/gta5-sollumz.md](references/gta5-sollumz.md), then `fivem-prop-workflow` (props, and the build-from-code audits), `fivem-vehicle-workflow` (vehicles), `fivem-mlo-workflow` (interiors) or `fivem-ped-workflow` (peds and clothing) |
 | Character, creature, fursona, fursuit, organic base mesh | [references/characters.md](references/characters.md) |
+| Hair, fur, grooming, fursuit plush | [references/hair-fur.md](references/hair-fur.md) |
 
 For GTA work, Rockstar's conventions override the generic references (names, LODs, texture layout).
 
@@ -116,4 +122,5 @@ For GTA work, Rockstar's conventions override the generic references (names, LOD
 Condensed and changed from `blender-scripting` and `blender-render-automation`
 ([TerminalSkills/skills](https://github.com/TerminalSkills/skills), Apache-2.0) and `hard-surface`, `realistic-style`,
 `texture-workflow` and `vehicle-artist` ([arjun988/blender-skills](https://github.com/arjun988/blender-skills), MIT).
-See [THIRD_PARTY.md](THIRD_PARTY.md).
+The hair and fur reference draws on `scenario-blender-hair`
+([scenario-labs/skills](https://github.com/scenario-labs/skills), MIT). See [THIRD_PARTY.md](THIRD_PARTY.md).
