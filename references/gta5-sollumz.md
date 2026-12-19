@@ -59,6 +59,12 @@ default; check a vanilla asset instead of guessing.
   go in `stream_enhanced/`.
 - Editing a resource that is already gen9: round trip through a temp legacy stream (`AlchemistCli --reverse -f
   --fail-on-error`), edit, then forward `-f --fail-on-error` with the manifest.
+- Small edits to a finished gen9 file (swap textures in a ytd, rescale UVs) need no Blender: run Blender's own
+  `<version>/python/bin/python.exe` with Sollumz's `site-packages` (the one holding `szio` and `pymateria`) and Blender's
+  (numpy) on `PYTHONPATH`. `szio.gta5.assets.try_load_asset(path, return_target=True)`, edit
+  `models[lod][i].geometries[j].vertex_buffer["TexCoord0"]` or `textures[name].data`, `save_asset(asset, [target], dir, name)`.
+  Load the result again and compare it with what you saved. Fix the source too, or the next export undoes it.
+- A plain colour on a 2 m UV tile hides a texture size that is too big: a dirty or patterned version of it comes out flat.
 - Before shipping: reopen the converted binaries (transforms, texture refs, indices, extents) and run
   `AlchemistCli --reverse --dry-run --fail-on-error <resource>`.
 - Enhanced crashed on models with more than 127 geometries (found in builds; no public doc), and community reports put
