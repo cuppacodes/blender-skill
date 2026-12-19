@@ -77,7 +77,18 @@ Construction (not identity): [fursuitmak.ing 3D headbase](https://www.fursuitmak
 [3D eyes](https://www.fursuitmak.ing/tutorials/3deyes.php). Sculpt muzzle / cheeks / brow, boolean eye blanks, then
 fit cups.
 
-**Follow-me cups:** cylinder **walls** hide sclera; iris disc + pupil inset in the cup. Not a sphere on the face.
+**Eyes in stills vs physical cups.** Photo kemono (sockets, iris fills the hole, fur to the lid) is a
+**sphere seated in a boolean socket**. A UV-sphere *glued on* the skull with a shaved ring is goggles.
+Physical follow-me resin: dish + **walls** hide sclera, iris inset — that dish mesh as a visible
+flange also reads as goggles. Use the dish as inner walls only, or skip it and let the skull wrap a globe.
+
+Gatorwave `eyetutorial.blend` (fursuitmak.ing companion): sclera looks **+Z**, ~6.25 BU ≈ 108 mm;
+scale `width_m / 6.25`, rotate X **+90°** for a −Y face (−90° aims the dish the wrong way). Punch
+the socket, seat the globe *in* the hole. Do not also keep stock eyeballs. Their sketch pupil is
+not a round kemono iris — replace it.
+
+Sketchfab **NoAI** (CC-BY with “not for generative AI”) is not a study mesh. Skip. Public stills of
+construction (sockets, fluff, paw pads) are fine; do not download/ingest the file.
 
 **CC0 canine topology** (DaemonBase / similar, e.g. `masccaninehead` + `eyes`) may be appended and reshaped to the
 sheet (charcoal cap, brow, black nose, muzzle). It is not the character. License text stays in the character project's
