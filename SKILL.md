@@ -9,16 +9,15 @@ Blender 5.2 LTS (the current release, supported to July 2028); the default Windo
 `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. GTA work also needs the Sollumz add-on, and the MCP route
 needs Blender Lab's MCP add-on.
 
-Choose models with [model-routing](../model-routing/SKILL.md). For personal map work, use the Rivo MCP through
-[Rivo MLO](../rivo-mlo/SKILL.md), [Rivo GTA Terrain](../rivo-gta-terrain/SKILL.md), or
-[Rivo World Builder](../rivo-world-builder/SKILL.md).
+Choose models with `model-routing` (if installed). For personal map work, use the Rivo MCP through
+`rivo-mlo` (if installed), `rivo-gta-terrain` (if installed), or
+`rivo-world-builder` (if installed).
 
 ## Blender lock
 
-Before the first live edit, acquire the lock on the machine running Blender with
+Before the first live edit, take the lock on the machine running Blender if your setup has one. With `rivo-link-satellite` (if installed), run
 `python <skills>/rivo-link-satellite/scripts/blender-lock.py acquire <thread>`. Use your thread ID as the owner.
 Wait if the lock is held. After cleanup, run the same command with `release <thread>`.
-See [blender-lock.py](../rivo-link-satellite/scripts/blender-lock.py).
 
 ## How to drive it
 
@@ -44,8 +43,8 @@ See [blender-lock.py](../rivo-link-satellite/scripts/blender-lock.py).
 3. **Look at the result.** A render you have actually viewed is the check (Preview renders below).
    Organic / fursuit: ortho front/side/back **next to the signed turnaround**, not a cinematic beauty pass.
    Write scripts to files with Write/Edit: shell heredocs (Git Bash on Windows especially) can eat backslashes.
-4. **Before you hand back**, run [stop-check](../stop-check/SKILL.md) and resolve or record any script error, bad
-   render or half-finished edit. For GTA 3D assets, run [review-gate](../review-gate/SKILL.md) first and record
+4. **Before you hand back**, run `stop-check` (if installed) and resolve or record any script error, bad
+   render or half-finished edit. For GTA 3D assets, run `review-gate` (if installed) first and record
    each gate result and the render paths for independent review.
 
 Organic characters (humanoid, creature, fursona, fursuit, costume) use **Skin** / **Metaball** / **Voxel Remesh**, not
@@ -125,7 +124,7 @@ bpy.ops.export_scene.fbx(filepath="//out/asset.fbx", use_selection=True, use_mes
 |---|---|
 | Hard surface, mechanical props, vehicles (generic) | [references/hard-surface.md](references/hard-surface.md) |
 | Photoreal materials, PBR values, scan cleanup, baking, ORM, atlases, decals | [references/pbr-texturing.md](references/pbr-texturing.md) |
-| Anything exported to GTA V with Sollumz (vehicles, props, MLOs, peds) | [references/gta5-sollumz.md](references/gta5-sollumz.md), then `fivem-prop-workflow` (props, and the build-from-code audits), `fivem-vehicle-workflow` (vehicles), [Rivo MLO](../rivo-mlo/SKILL.md) (personal interiors), [fivem-mlo-workflow](https://github.com/cuppacodes/fivem-mlo-workflow) (manual interiors) or `fivem-ped-workflow` (peds and clothing) |
+| Anything exported to GTA V with Sollumz (vehicles, props, MLOs, peds) | [references/gta5-sollumz.md](references/gta5-sollumz.md), then `fivem-prop-workflow` (props, and the build-from-code audits), `fivem-vehicle-workflow` (vehicles), `rivo-mlo` (if installed, for personal interiors), [fivem-mlo-workflow](https://github.com/cuppacodes/fivem-mlo-workflow) (manual interiors) or `fivem-ped-workflow` (peds and clothing) |
 | Character, creature, fursona, fursuit, organic base mesh | [references/characters.md](references/characters.md) |
 | Hair, fur, grooming, fursuit plush | [references/hair-fur.md](references/hair-fur.md) |
 

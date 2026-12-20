@@ -2,7 +2,7 @@
 
 Facts every GTA V model needs, whether it is a vehicle, a prop or an MLO. Props and the build-from-code audits: then
 `fivem-prop-workflow`. Vehicles: then `fivem-vehicle-workflow`
-(Rockstar's vehicle conventions, CodeWalker dump tools). Interiors: use [Rivo MLO](../../rivo-mlo/SKILL.md) for personal work and the
+(Rockstar's vehicle conventions, CodeWalker dump tools). Interiors: use `rivo-mlo` (if installed) for personal work and
 the manual [fivem-mlo-workflow](https://github.com/cuppacodes/fivem-mlo-workflow). Rockstar's way is the
 default; check a vanilla asset instead of guessing.
 
