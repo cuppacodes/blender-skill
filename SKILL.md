@@ -1,6 +1,6 @@
 ---
 name: blender
-description: Blender 5.x work driven by Claude - modelling, procedural geometry (bpy, bmesh, modifiers), materials, rendering and preview renders (Cycles, EEVEE, cameras, lights, turntables, batch renders), hard surface modelling (booleans, bevels, panel lines, greebles, weighted normals), vehicle modelling, hair and fur grooming, photoreal PBR materials and scan cleanup, UV unwrapping and packing, texture baking (normal, AO, curvature, vertex colours, ORM packing, atlases, decals), glTF / FBX / OBJ / USD export, the 4.x-5.2 API changes old scripts trip on, and the Sollumz / GTA V asset facts every GTA model needs. Uses the Blender MCP in the live Blender first, headless bpy scripts as the fallback. Use for any Blender task; GTA props also load fivem-prop-workflow, vehicles fivem-vehicle-workflow, MLOs fivem-mlo-workflow, peds and clothing fivem-ped-workflow.
+description: Use for general Blender 5.x modelling, procedural bpy and bmesh, materials, UVs and baking, rendering, hard surfaces, characters and hair, and asset export. Covers Blender API changes and shared Sollumz facts for GTA assets.
 ---
 
 # Blender
@@ -9,9 +9,20 @@ Blender 5.2 LTS (the current release, supported to July 2028); the default Windo
 `C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. GTA work also needs the Sollumz add-on, and the MCP route
 needs Blender Lab's MCP add-on.
 
+Choose models with [model-routing](../model-routing/SKILL.md). For personal map work, use the Rivo MCP through
+[Rivo MLO](../rivo-mlo/SKILL.md), [Rivo GTA Terrain](../rivo-gta-terrain/SKILL.md), or
+[Rivo World Builder](../rivo-world-builder/SKILL.md).
+
+## Blender lock
+
+Before the first live edit, acquire the lock on the machine running Blender with
+`python <skills>/rivo-link-satellite/scripts/blender-lock.py acquire <thread>`. Use your thread ID as the owner.
+Wait if the lock is held. After cleanup, run the same command with `release <thread>`.
+See [blender-lock.py](../rivo-link-satellite/scripts/blender-lock.py).
+
 ## How to drive it
 
-1. **Blender MCP first.** Blender Lab's MCP add-on runs a bridge inside Blender on `localhost:9876` once its server is
+1. **Blender MCP for general Blender work.** Blender Lab's MCP add-on runs a bridge inside Blender on `localhost:9876` once its server is
    started (Preferences → Add-ons → MCP, or `blender --command blender_mcp` in background mode). Send bpy code through
    the MCP tools one phase at a time and check the result (polycount, dimensions, a render) before the next phase.
 2. **Headless fallback** when the MCP tools aren't loaded in the session:
@@ -33,8 +44,9 @@ needs Blender Lab's MCP add-on.
 3. **Look at the result.** A render you have actually viewed is the check (Preview renders below).
    Organic / fursuit: ortho front/side/back **next to the signed turnaround**, not a cinematic beauty pass.
    Write scripts to files with Write/Edit: shell heredocs (Git Bash on Windows especially) can eat backslashes.
-4. **Before you hand back**, run the `stop-check` skill (if installed): every script error, bad render and
-   half-finished edit fixed, or listed as open with a reason and who decides.
+4. **Before you hand back**, run [stop-check](../stop-check/SKILL.md) and resolve or record any script error, bad
+   render or half-finished edit. For GTA 3D assets, run [review-gate](../review-gate/SKILL.md) first and record
+   each gate result and the render paths for independent review.
 
 Organic characters (humanoid, creature, fursona, fursuit, costume) use **Skin** / **Metaball** / **Voxel Remesh**, not
 stacked primitives and boolean soup — see [references/characters.md](references/characters.md). Metaballs are stuffed
@@ -113,7 +125,7 @@ bpy.ops.export_scene.fbx(filepath="//out/asset.fbx", use_selection=True, use_mes
 |---|---|
 | Hard surface, mechanical props, vehicles (generic) | [references/hard-surface.md](references/hard-surface.md) |
 | Photoreal materials, PBR values, scan cleanup, baking, ORM, atlases, decals | [references/pbr-texturing.md](references/pbr-texturing.md) |
-| Anything exported to GTA V with Sollumz (vehicles, props, MLOs, peds) | [references/gta5-sollumz.md](references/gta5-sollumz.md), then `fivem-prop-workflow` (props, and the build-from-code audits), `fivem-vehicle-workflow` (vehicles), `fivem-mlo-workflow` (interiors) or `fivem-ped-workflow` (peds and clothing) |
+| Anything exported to GTA V with Sollumz (vehicles, props, MLOs, peds) | [references/gta5-sollumz.md](references/gta5-sollumz.md), then `fivem-prop-workflow` (props, and the build-from-code audits), `fivem-vehicle-workflow` (vehicles), [Rivo MLO](../rivo-mlo/SKILL.md) (personal interiors), [fivem-mlo-workflow](https://github.com/cuppacodes/fivem-mlo-workflow) (manual interiors) or `fivem-ped-workflow` (peds and clothing) |
 | Character, creature, fursona, fursuit, organic base mesh | [references/characters.md](references/characters.md) |
 | Hair, fur, grooming, fursuit plush | [references/hair-fur.md](references/hair-fur.md) |
 
