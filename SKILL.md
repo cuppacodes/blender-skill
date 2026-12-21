@@ -5,8 +5,8 @@ description: Use for general Blender 5.x modelling, procedural bpy and bmesh, ma
 
 # Blender
 
-Blender 5.2 LTS (the current release, supported to July 2028); the default Windows install is
-`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`. GTA work also needs the Sollumz add-on, and the MCP route
+Blender 5.3 (5.2 is the LTS, supported to July 2028; it opens a 5.3 file only with a data-loss warning); the default Windows install is
+`C:\Program Files\Blender Foundation\Blender 5.3\blender.exe`. GTA work also needs the Sollumz add-on, and the MCP route
 needs Blender Lab's MCP add-on.
 
 Choose models with `model-routing` (if installed). For personal map work, use the Rivo MCP through
