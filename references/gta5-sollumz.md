@@ -53,28 +53,32 @@ and leave as little empty space as possible.
 
 ## Gen9 (GTA V Enhanced)
 
-- Two routes. **Sollumz 2.8+** (2.9.1 current, Nov 2026) imports and exports gen8 and gen9 binaries directly (via
-  the optional PyMateria, Windows only): pick the target in the export settings, then still verify as below. YMAP and
-  YCD still go through CodeWalker XML. **Classic:** export CodeWalker XML from Sollumz,
+- Two routes. **Sollumz 2.8+** (checked on 2.9.1) imports and exports gen8 and gen9 binaries directly (via
+  the optional PyMateria, Windows only), YMAP included; only YCD and YNV still go through CodeWalker XML. Pick format and
+  version in the export settings: the default is all four, split into `gen8/` and `gen9/` folders. Then still verify as
+  below. **Classic:** export CodeWalker XML from Sollumz,
   convert XML to gen8 binaries (CodeWalker, or `mapscan xml2bin` from the [FiveM prop workflow](../../fivem-prop-workflow/SKILL.md)), then
   `AlchemistCli -f <in> <out>` to gen9 (Enhanced wants ydr v159). Retry a failed file once with `--relaxed`. Gen9 files
   go in `stream_enhanced/`.
-- Editing a resource that is already gen9: round trip through a temp legacy stream (`AlchemistCli --reverse -f
-  --fail-on-error`), edit, then forward `-f --fail-on-error` with the manifest.
+- Editing a file that is already gen9: `mapscan bin2xml` reads it, edit the XML, `mapscan xml2bin` writes gen8, then
+  `AlchemistCli -f --fail-on-error <in> <out>` to gen9. AlchemistCli converts forward only: the build checked in Dec 2026
+  has no `--reverse` or `--dry-run`.
 - Small edits to a finished gen9 file (swap textures in a ytd, rescale UVs) need no Blender: run Blender's own
   `<version>/python/bin/python.exe` with Sollumz's `site-packages` (the one holding `szio` and `pymateria`) and Blender's
-  (numpy) on `PYTHONPATH`. `szio.gta5.assets.try_load_asset(path, return_target=True)`, edit
+  (numpy) on `PYTHONPATH`. In 5.3 Sollumz's is `extensions/.user/user_default/sollumz/lib/python3.13/site-packages` in
+  the Blender user folder. `szio.gta5.assets.try_load_asset(path, return_target=True)`, edit
   `models[lod][i].geometries[j].vertex_buffer["TexCoord0"]` or `textures[name].data`, `save_asset(asset, [target], dir, name)`.
-  Load the result again and compare it with what you saved. Fix the source too, or the next export undoes it.
+  Load the result again and compare it with what you saved. On a door this zeroes the
+  collision's inertia (`fivem-prop-workflow`, Symptoms). Fix the source too, or the next export undoes it.
 - A plain colour on a 2 m UV tile hides a texture size that is too big: a dirty or patterned version of it comes out flat.
-- Before shipping: reopen the converted binaries (transforms, texture refs, indices, extents) and run
-  `AlchemistCli --reverse --dry-run --fail-on-error <resource>`.
+- Before shipping: reopen the converted gen9 binaries (`mapscan bin2xml`, or Sollumz) and check transforms, texture refs,
+  indices and extents. An old CodeWalker release loads gen8 only and shows a gen9 file as empty.
+- Two exports of the same scene never match byte for byte (size can differ too): compare the reopened contents, not hashes.
 - Enhanced crashed on models with more than 127 geometries (found in builds; no public doc), and community reports put
   a crash at 128 materials per drawable: assert both per model in the build.
 - FiveM warns on any streamed file over 16 MiB of physical or virtual memory (yft and ytd alike).
-- CodeWalker tools load gen8 only: check what shipped from the gen8 copy.
 
 ## Running Blender for GTA builds
 
-Sollumz is an add-on, so headless builds must not use `--factory-startup`. Clear any staging `PYTHONPATH` before
-launching Blender. Write build scripts as files: shell heredocs (Git Bash on Windows especially) can eat backslashes.
+Sollumz is an add-on, so headless builds must not use `--factory-startup`. The other launch rules are in
+[SKILL.md](../SKILL.md), *How to drive it*.

@@ -12,7 +12,7 @@ topology or treated as clothing silhouette. Acquired MetaHuman content is **UE-O
 repo. Optional later: Unreal as a lookdev renderer of the **Blender** mesh, or a MetaHuman as the wearer in a UE
 cinematic. Wearer dummy stays CC0 (Grab3D / MPFB2) or the person's own **mesh** scan.
 
-## Built-in workflow (5.2 LTS)
+## Built-in workflow (5.2 and later)
 
 | Goal | Tool chain |
 |---|---|
@@ -66,7 +66,7 @@ ob.empty_display_size = h
 ob.hide_render = True
 ob.show_empty_image_orthographic = True
 ob.show_empty_image_perspective = False
-ob.use_empty_image_only_axis_aligned = True
+ob.show_empty_image_only_axis_aligned = True
 ob.use_empty_image_alpha = True
 ob.color[3] = 0.45
 ```
@@ -249,10 +249,5 @@ Same built-ins, packaged UI: **BSphere Tool**, **Figaro** (ZSphere-like). **Kayl
 - Boolean solver **FAST** renamed **FLOAT** in 5.0 (`solver='FLOAT'` for quick cuts only on organic — prefer remesh;
   eye punches: `EXACT`)
 - Particle hair 5.2: `child_percent`, `rendered_child_count` — there is no `child_nbr`
-
-## Headless
-
-`--factory-startup` disables extensions and add-ons. Drop it when the script needs Seams to Sewing Pattern, Export
-Paper Model, MPFB2, or Rigify-enabled prefs.
 
 (Checked on Blender 5.2.)

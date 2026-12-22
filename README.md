@@ -1,6 +1,6 @@
 # blender
 
-Blender 5.x for general work: modelling, procedural geometry, materials, preview renders, hard surface, photoreal PBR, UVs, baking, export, the 4.x–5.2 API changes old scripts trip on, and the Sollumz facts every GTA V model needs. For general Blender work it uses a Blender MCP add-on in the live Blender first and headless bpy scripts as the fallback.
+Blender 5.x for general work: modelling, procedural geometry, materials, preview renders, hard surface, photoreal PBR, UVs, baking, export, the 4.x–5.3 API changes old scripts trip on, and the Sollumz facts every GTA V model needs. For general Blender work it uses a Blender MCP add-on in the live Blender first and headless bpy scripts as the fallback.
 
 It is packaged as a [Claude Code](https://claude.com/claude-code) skill: [SKILL.md](SKILL.md) is the full manual, and
 it reads fine as a plain guide too.

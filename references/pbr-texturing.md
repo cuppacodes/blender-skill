@@ -3,7 +3,7 @@
 For GTA V assets, texture names, dictionaries and shaders follow [gta5-sollumz.md](gta5-sollumz.md) and Rockstar's
 conventions; the values and bake workflow below still apply.
 
-Match texture resolution to a vanilla asset of the same kind. Pack the atlas by part shape, share mirrored halves,
+Pack the atlas by part shape, share mirrored halves,
 and leave as little empty space as possible.
 
 ## Real-world scale

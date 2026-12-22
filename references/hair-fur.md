@@ -1,4 +1,4 @@
-# Hair and fur (Blender 5.2)
+# Hair and fur (Blender 5.2 and later)
 
 ## Pick the route
 

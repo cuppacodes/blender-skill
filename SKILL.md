@@ -1,6 +1,6 @@
 ---
 name: blender
-description: Use for general Blender 5.x modelling, procedural bpy and bmesh, materials, UVs and baking, rendering, hard surfaces, characters and hair, and asset export. Covers Blender API changes and shared Sollumz facts for GTA assets.
+description: Sollumz and GTA V facts for Blender 5.x - texture names, shader materials, vertex groups, gen8 / gen9 export, previews of pink or black models, editing finished game files with szio - plus what this setup learned about headless runs, the shared Blender lock, bpy API changes since 4.0, fursuit / kemono characters and scripted fur. Use before any Blender or bpy work that ends in GTA V or FiveM, when a Sollumz import, export or preview goes wrong, when an old bpy script breaks on Blender 5, or for an organic character or fursuit mesh. For one general Blender topic (geometry nodes, simulation, compositing, animation, lighting, baking for other engines) the blender-agent-skills plugin goes deeper; Rivo map and MLO builds use rivo-mlo.
 ---
 
 # Blender
@@ -78,7 +78,7 @@ stacked primitives and boolean soup — see [references/characters.md](reference
   - 5.1: the Normal Map node has an OpenGL / DirectX switch (OpenGL default).
   - 5.2: Geometry Nodes modifier inputs are `mod.properties.inputs.<id>.value` (and `.attribute_name`), outputs in
     `mod.properties.outputs`; the old `mod["Socket_2"] = ...` key access breaks. Loop Tools Circle / Space / Flatten
-    are built in.
+    are built in: `mesh.circularize`, `mesh.space_edge_loops_evenly`, `mesh.flatten`.
   - 3D Print Toolbox is an extension (4.2+); `bpy.ops.mesh.select_non_manifold()` works without it.
 - `pip install bpy` (Python 3.13 for 5.x) gives bpy without the app, but no add-ons.
 
@@ -110,13 +110,11 @@ bpy.ops.export_scene.fbx(filepath="//out/asset.fbx", use_selection=True, use_mes
 ```
 
 - glTF: `export_apply` applies modifiers but then drops shape keys; there is no triangulate option (engines
-  triangulate). The default `export_format` is unset, so always pass it.
+  triangulate). Pass `export_format` explicitly.
 - FBX: `FBX_SCALE_ALL` plus applied object scale gives 1 m = 1 unit in Unity / Unreal; `use_triangles=True` freezes the
   triangulation you previewed. `add_leaf_bones=False` keeps rigs clean.
 - OBJ / USD / STL use the C++ operators `bpy.ops.wm.obj_export`, `wm.usd_export`, `wm.stl_export`.
 - GTA V doesn't take any of these: Sollumz exports its own formats ([references/gta5-sollumz.md](references/gta5-sollumz.md)).
-
-(Checked on Blender 5.2.)
 
 ## Which reference
 
